@@ -35,14 +35,16 @@
 .task-detail-card__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-4);
   margin-bottom: var(--space-4);
 }
 
-.task-detail-nav {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: var(--space-2);
+/* Back-to-board is a nav action, not a task action — keep it visually separate by pushing it
+   to the far end of the row, but still in the same flex-wrap group so it wraps alongside
+   Edit/Delete instead of landing in its own row far below the card. */
+.task-detail-card__actions .btn-tertiary {
+  margin-left: auto;
 }
 
 .task-detail-card__subtasks-summary {

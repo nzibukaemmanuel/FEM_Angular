@@ -29,11 +29,11 @@
   <div class="task-detail-card__actions">
     <a class="btn" [routerLink]="['edit']">Edit task</a>
     <button type="button" class="btn-secondary" (click)="deleteTask()">Delete task</button>
+    <button type="button" class="btn-tertiary" (click)="goToBoard()">&larr; Back to board</button>
   </div>
 } @else {
   <p class="empty-state">Task not found.</p>
+  <div class="task-detail-card__actions">
+    <button type="button" class="btn-tertiary" (click)="goToBoard()">&larr; Back to board</button>
+  </div>
 }
-
-<div class="task-detail-nav">
-  <button type="button" class="btn-tertiary" (click)="goToBoard()">&larr; Back to board</button>
-</div>
