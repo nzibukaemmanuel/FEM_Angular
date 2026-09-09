@@ -1,26 +1,46 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
 .board-page {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-8);
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
 }
 
 .board-page__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   flex: 1 1 auto;
   min-width: 0;
 }
 
 .page-header {
+  flex-shrink: 0;
   margin-bottom: var(--space-8);
 }
 
 .quick-jump {
+  flex-shrink: 0;
   margin-bottom: var(--space-8);
 }
 
 .board-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   display: grid;
+  align-content: start;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--space-6);
+  padding-bottom: var(--space-2);
 }
 
 .board-card {

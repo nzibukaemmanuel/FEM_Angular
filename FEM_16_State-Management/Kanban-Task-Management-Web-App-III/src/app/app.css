@@ -1,7 +1,16 @@
+/* Fills the viewport height so .app-main can hand the routed page (e.g. the board) exactly
+   "the rest of the screen" to work with, instead of the page growing to fit its content. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .app-header {
   position: sticky;
   top: 0;
   z-index: 20;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -94,9 +103,15 @@
 }
 
 .app-main {
+  flex: 1 1 auto;
+  min-height: 0;
   max-width: var(--content-max-width);
+  width: 100%;
   margin: 0 auto;
   padding: var(--space-8);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 @media (max-width: 700px) {

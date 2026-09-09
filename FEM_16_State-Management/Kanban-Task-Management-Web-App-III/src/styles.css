@@ -129,6 +129,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Lets the routed page (whatever <router-outlet> renders inside .app-main) size itself to the
+   full height .app-main has available, rather than only its natural content height — the board
+   view uses this to fit sidebar + columns in one screen instead of scrolling the whole page.
+   Global (not app.component-scoped) because the routed component isn't part of AppComponent's
+   own template output. */
+.app-main > router-outlet + * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 h1,
 h2,
 h3 {

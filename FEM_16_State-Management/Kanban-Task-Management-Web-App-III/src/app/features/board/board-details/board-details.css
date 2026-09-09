@@ -1,15 +1,29 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
 .board-page {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-8);
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
 }
 
 .board-page__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   flex: 1 1 auto;
   min-width: 0;
 }
 
 .board-toolbar {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -38,12 +52,15 @@
   max-width: none;
 }
 
-/* Columns scroll horizontally as a unit (rather than each column scrolling its own tasks)
-   so a narrow viewport behaves like the reference board: swipe sideways between columns
-   instead of the layout collapsing into a single stacked list. */
+/* The column strip scrolls horizontally as a unit on a narrow viewport (swipe sideways between
+   columns), while each column's own task list scrolls vertically (see .board-column__list) —
+   together that lets the whole board fit in one screen instead of the page growing to fit
+   however many tasks/columns there are. */
 .board-columns {
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-8);
   overflow-x: auto;
   padding-bottom: var(--space-4);
@@ -53,9 +70,13 @@
 .board-column {
   flex: 1 1 280px;
   min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .board-column__heading {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -88,9 +109,14 @@
 }
 
 .board-column__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  padding: var(--space-1) var(--space-1) var(--space-4);
+  margin: calc(-1 * var(--space-1));
 }
 
 .board-column__empty {
@@ -153,6 +179,10 @@
   width: 100%;
   max-width: 480px;
   margin: auto 0;
+}
+
+.board-page__content > .page-nav {
+  flex-shrink: 0;
 }
 
 @media (max-width: 900px) {
