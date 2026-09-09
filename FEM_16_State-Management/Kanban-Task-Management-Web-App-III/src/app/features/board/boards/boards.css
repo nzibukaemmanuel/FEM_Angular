@@ -1,3 +1,14 @@
+.board-page {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.board-page__content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .page-header {
   margin-bottom: var(--space-8);
 }
@@ -61,4 +72,11 @@
 
 .board-card:hover .board-card__arrow {
   transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  .board-page {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }

@@ -3,11 +3,20 @@ import { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/route
 import { Store } from '@ngrx/store';
 import { SelectField, SelectFieldOption } from '../../../shared/select-field/select-field';
 import { NotFound } from '../../../pages/not-found/not-found';
+import { BoardSidebar } from '../board-sidebar/board-sidebar';
 import { BoardService } from '../board.service';
+import { Task } from '../board-data';
+import { TaskEntity } from '../store/task.model';
 import { selectAllTasks } from '../store/task.selectors';
 
+const STATUS_COLUMNS: { status: Task['status']; label: string }[] = [
+  { status: 'todo', label: 'Todo' },
+  { status: 'doing', label: 'Doing' },
+  { status: 'done', label: 'Done' },
+];
+
 @Component({
-  imports: [RouterLink, RouterOutlet, SelectField, NotFound],
+  imports: [RouterLink, RouterOutlet, SelectField, NotFound, BoardSidebar],
   selector: 'app-board-details',
   styleUrl: './board-details.css',
   templateUrl: './board-details.html',
@@ -55,6 +64,24 @@ export class BoardDetails {
       status === 'all' ? boardTasks : boardTasks.filter((task) => task.status === status);
     return [...filtered].sort((a, b) => a[sort].localeCompare(b[sort]));
   });
+
+  // Groups the already-filtered/sorted tasks() into one section per status, for the column
+  // board layout. A status filter narrows this to the single matching column rather than
+  // hiding the board entirely, so "filter by status" and "view as columns" compose.
+  readonly columns = computed(() => {
+    const status = this.effectiveStatus();
+    const tasks = this.tasks();
+    const visibleColumns =
+      status === 'all' ? STATUS_COLUMNS : STATUS_COLUMNS.filter((column) => column.status === status);
+    return visibleColumns.map((column) => ({
+      ...column,
+      tasks: tasks.filter((task) => task.status === column.status),
+    }));
+  });
+
+  completedSubtaskCount(task: TaskEntity): number {
+    return task.subtasks.filter((subtask) => subtask.completed).length;
+  }
 
   updateQueryParams(partial: Record<string, string>): void {
     this.router.navigate([], {

@@ -4,11 +4,12 @@ import { Router, RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, map } from 'rxjs';
 import { SelectField, SelectFieldOption } from '../../../shared/select-field/select-field';
+import { BoardSidebar } from '../board-sidebar/board-sidebar';
 import { BoardService } from '../board.service';
 import { selectTasksByBoard } from '../store/task.selectors';
 
 @Component({
-  imports: [AsyncPipe, RouterLink, SelectField],
+  imports: [AsyncPipe, RouterLink, SelectField, BoardSidebar],
   selector: 'app-boards',
   styleUrl: './boards.css',
   templateUrl: './boards.html',

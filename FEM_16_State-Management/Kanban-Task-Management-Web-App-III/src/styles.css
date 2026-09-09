@@ -68,8 +68,9 @@
   --space-6: 16px;
   --space-8: 20px;
 
-  /* Layout */
-  --content-max-width: 1000px;
+  /* Layout — wide enough for the boards sidebar plus three task columns side by side
+     before the column strip needs to scroll horizontally. */
+  --content-max-width: 1200px;
 }
 
 /* Dark theme — ThemeService stamps data-theme="dark"/"light" on <html> based on the user's
