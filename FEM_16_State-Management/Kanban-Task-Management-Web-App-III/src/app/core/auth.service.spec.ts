@@ -21,7 +21,7 @@ describe('AuthService', () => {
   });
 
   it('rejects incorrect credentials and stays unauthenticated', () => {
-    const result = service.login('MANANZ', 'wrong-password');
+    const result = service.login('MANNAZ', 'wrong-password');
 
     expect(result).toBe(false);
     expect(service.isAuthenticated()).toBe(false);
